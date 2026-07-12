@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DNK</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .logo {
+    font-size: 90px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: color 0.5s ease;
+  }
+  a {
+    text-decoration: none;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .search-box {
+    width: 550px;
+    max-width: 90%;
+    padding: 12px 20px;
+    border-radius: 24px;
+    border: 1px solid #dfe1e5;
+    box-shadow: 0 1px 6px rgba(32,33,36,0.28);
+    font-size: 16px;
+    outline: none;
+  }
+  .buttons {
+    margin-top: 25px;
+  }
+  .buttons button {
+    background: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+    color: #3c4043;
+    font-size: 14px;
+    padding: 10px 16px;
+    margin: 0 5px;
+    cursor: pointer;
+  }
+  .buttons button:hover {
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    border: 1px solid #dadce0;
+  }
+</style>
+</head>
+<body>
+
+  <a href="https://www.youtube.com/@DNKBRO-8090" target="_blank">
+    <div class="logo" id="dnkLogo">DNK</div>
+  </a>
+
+  <form action="https://www.google.com/search" method="GET" target="_blank">
+    <input class="search-box" type="text" name="q" placeholder="" autofocus>
+
+    <div class="buttons">
+      <button type="submit">Search</button>
+      <button type="button" onclick="window.open('https://www.google.com/doodles','_blank')">I'm Feeling Lucky</button>
+    </div>
+  </form>
+
+<script>
+  var weekColors = {
+    0: ["#EA4335", "#FBBC05", "#34A853"],
+    1: ["#4285F4", "#0F9D58", "#F4B400"],
+    2: ["#A142F4", "#EA4335", "#4285F4"],
+    3: ["#0F9D58", "#F4B400", "#EA4335"],
+    4: ["#4285F4", "#A142F4", "#34A853"],
+    5: ["#F4B400", "#4285F4", "#EA4335"],
+    6: ["#34A853", "#A142F4", "#F4B400"]
+  };
+
+  var today = new Date().getDay();
+  var todayColors = weekColors[today];
+  var index = 0;
+  var logo = document.getElementById("dnkLogo");
+
+  function changeColor() {
+    logo.style.color = todayColors[index];
+    index = (index + 1) % todayColors.length;
+  }
+
+  changeColor();
+  setInterval(changeColor, 1500);
+</script>
+
+</body>
+</html>
